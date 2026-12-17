@@ -1,0 +1,59 @@
+{
+	"name": "n8n-nodes-superskope",
+	"version": "0.1.1",
+	"description": "SuperSkope for n8n: WhatsApp message triggers, sending, tickets and chat lookup.",
+	"license": "MIT",
+	"homepage": "https://superskope.com/integrations/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"superskope",
+		"whatsapp"
+	],
+	"author": {
+		"name": "SuperSkope",
+		"email": "support@superskope.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ajayveyron/n8n-nodes-superskope.git"
+	},
+	"bugs": {
+		"url": "https://github.com/ajayveyron/n8n-nodes-superskope/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "n8n-node build && node --test \"test/*.test.js\"",
+		"scan": "npx --yes @n8n/scan-community-package@1.7.1 .",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/SuperSkopeApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/SuperSkope/SuperSkope.node.js",
+			"dist/nodes/SuperSkopeTrigger/SuperSkopeTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.6.4",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "21.3.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
