@@ -122,14 +122,11 @@ The tests use Node's built-in test runner. They fake the SuperSkope API and neve
 
 ## Publish and get verified
 
-Not done yet. When the owner approves:
+Versions are published from [github.com/ajayveyron/n8n-nodes-superskope](https://github.com/ajayveyron/n8n-nodes-superskope) by its GitHub Actions workflow (`.github/workflows/publish.yml`), with an npm provenance statement, as n8n requires for verified nodes. npm trusts that workflow, so no npm token is stored.
 
-1. **Public source.** n8n verification needs a public GitHub repository, and npm provenance only works from public repositories. Move this folder into its own public repository, ideally under an official SuperSkope GitHub organisation, and update `repository` in `package.json`.
-2. **Publish workflow.** Add n8n's starter [publish workflow](https://github.com/n8n-io/n8n-nodes-starter/blob/master/.github/workflows/publish.yml) as `.github/workflows/publish.yml`. Since 1 May 2026 n8n only accepts verified nodes published from GitHub Actions with a provenance statement, never from a laptop.
-3. **npm trusted publishing.** On npmjs.com, open the package settings, then **Publish access**, then **Trusted Publishers**, and add the GitHub repository with workflow `publish.yml`. No npm token is stored.
-4. **Release.** Run `npm run release`. It lints, builds, bumps the version, updates the changelog, tags and pushes, and the workflow publishes to npm.
-5. **Scan the published package.** Run `npx @n8n/scan-community-package n8n-nodes-superskope`. It must pass, including the provenance check.
-6. **Submit.** Sign in to the [n8n Creator Portal](https://creators.n8n.io/nodes) and submit the package. Tick **I am an official representative of this integration**. The `superskope.com` author email helps n8n confirm the node is official, and so would publishing as `@superskope/n8n-nodes-superskope` from an official GitHub organisation. Reviews take up to four weeks.
+1. Bump `version` in `package.json` and `package-lock.json` and add a `CHANGELOG.md` entry.
+2. Commit, then push a tag named after the version: `git tag 0.1.2 && git push origin 0.1.2`. The workflow lints, builds and publishes.
+3. Check the published package: `npx @n8n/scan-community-package n8n-nodes-superskope` must pass, including the provenance check.
 
 Requirements n8n checks: MIT licence, no runtime dependencies, TypeScript, English only, no environment variables or file access, README with setup steps, and the [UX guidelines](https://docs.n8n.io/integrations/creating-nodes/build/reference/ux-guidelines/). See n8n's [submission guide](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/).
 
